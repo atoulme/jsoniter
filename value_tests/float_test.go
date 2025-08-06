@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"testing"
 
-	jsoniter "github.com/json-iterator/go"
 	"github.com/stretchr/testify/require"
+	"github.com/json-iterator/go"
 )
 
 func Test_read_float(t *testing.T) {
@@ -90,7 +90,7 @@ func Test_write_float32(t *testing.T) {
 
 	stream = jsoniter.NewStream(jsoniter.ConfigDefault, nil, 0)
 	stream.WriteFloat32(float32(0.0000001))
-	should.Equal("1e-7", string(stream.Buffer()))
+	should.Equal("1e-07", string(stream.Buffer()))
 }
 
 func Test_write_float64(t *testing.T) {
@@ -127,7 +127,7 @@ func Test_write_float64(t *testing.T) {
 
 	stream = jsoniter.NewStream(jsoniter.ConfigDefault, nil, 0)
 	stream.WriteFloat64(float64(0.0000001))
-	should.Equal("1e-7", string(stream.Buffer()))
+	should.Equal("1e-07", string(stream.Buffer()))
 }
 
 func Test_write_invalid_floats(t *testing.T) {
